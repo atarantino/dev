@@ -35,4 +35,17 @@ echo "Downloading harpoon plugin..."
 curl -sL -o ~/.config/zellij/plugins/harpoon.wasm \
   "https://github.com/Nacho114/harpoon/releases/latest/download/harpoon.wasm"
 
+# TypeScript 7 provides the LSP that nvim/lua/plugins/tsgo.lua points at. It has
+# to be global: most projects still pin typescript 5.x locally, which has no --lsp.
+if command -v npm >/dev/null 2>&1; then
+    if [[ "$(tsc --version 2>/dev/null)" == "Version 7."* ]]; then
+        echo "TypeScript 7 already installed ($(tsc --version))"
+    else
+        echo "Installing TypeScript 7 globally..."
+        npm install -g typescript@7
+    fi
+else
+    echo "npm not found - install it, then run: npm install -g typescript@7"
+fi
+
 echo "Done! Run 'source $RC_FILE' to use the dotfiles alias."
