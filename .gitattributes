@@ -1,0 +1,13 @@
+# Everything here is config read by Neovim, zellij and QMK on both Windows and
+# Unix. Keep it LF in the repo *and* in the working tree: Windows editors
+# otherwise rewrite a whole file as CRLF, which turns a one-line edit into a
+# full-file diff. eol=lf wins over core.autocrlf, so this holds on every clone.
+* text=auto eol=lf
+
+# Run by bash -- CRLF here breaks the shebang outright.
+*.sh text eol=lf
+
+# Binaries that may land here later: zellij plugins, QMK firmware.
+*.wasm binary
+*.hex binary
+*.bin binary
