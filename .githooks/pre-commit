@@ -1,0 +1,40 @@
+#!/bin/sh
+# Pre-commit checks for this dotfiles repo.
+#
+# Enable on a new clone with:
+#   git config core.hooksPath .githooks
+#
+# .gitattributes already normalises line endings on staging, so the CR check
+# below is a backstop for content that slips past it -- anything git classified
+# as binary, or staged with attributes overridden.
+
+set -u
+
+staged=$(git diff --cached --name-only --diff-filter=ACM)
+[ -n "$staged" ] || exit 0
+
+# Must be `git grep --cached`, not plain grep: git reads blobs raw, whereas
+# grep on Git-for-Windows strips CR from its input and silently never matches.
+# `-I` skips anything git treats as binary. A literal CR is used rather than
+# `-P '\r'` so this does not depend on git being built with PCRE.
+# shellcheck disable=SC2086
+if crlf=$(git grep --cached -I -l "$(printf '\r')" -- $staged); then
+    echo "pre-commit: CRLF line endings staged in:" >&2
+    echo "$crlf" | sed 's/^/  /' >&2
+    echo "pre-commit: fix with 'git add --renormalize <file>' (see .gitattributes)" >&2
+    exit 1
+fi
+
+# Formatting, only if stylua is installed -- not every machine has it.
+if command -v stylua >/dev/null 2>&1; then
+    lua_files=$(printf '%s\n' "$staged" | grep '\.lua$' || true)
+    if [ -n "$lua_files" ]; then
+        # shellcheck disable=SC2086
+        if ! stylua --check $lua_files; then
+            echo "pre-commit: stylua found unformatted Lua" >&2
+            exit 1
+        fi
+    fi
+fi
+
+exit 0
