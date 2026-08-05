@@ -189,7 +189,7 @@ for key, app in pairs(apps) do
 end
 
 hs.hotkey.bind(HYPER, "c", function()
-  launchFocusCycle("GitHub Copilot")
+  hs.application.launchOrFocusByBundleID("com.github.githubapp")
 end)
 
 -- Reload shortcut + confirmation toast.
