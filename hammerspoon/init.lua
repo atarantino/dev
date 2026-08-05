@@ -29,6 +29,7 @@ local apps = {
   ["3"] = "Visual Studio Code",
   ["5"] = "Finder",
   ["6"] = "Microsoft Teams",
+  ["m"] = "Microsoft Teams",
   ["7"] = "Microsoft OneNote",
   ["8"] = "Microsoft Outlook",
   ["9"] = "DBeaver",
