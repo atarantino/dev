@@ -23,6 +23,7 @@ local HYPER_SHIFT = {"ctrl", "alt", "cmd", "shift"}
 --  App map: slot number -> app name (as shown in /Applications)
 -- ----------------------------------------------------------------------------
 local apps = {
+  ["1"] = "Microsoft Edge",
   ["f"] = "Microsoft Edge",
   ["2"] = "Ghostty",
   ["3"] = "Visual Studio Code",
