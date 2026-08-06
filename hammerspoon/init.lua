@@ -19,7 +19,16 @@
 local HYPER = {"ctrl", "alt", "cmd"}
 local HYPER_SHIFT = {"ctrl", "alt", "cmd", "shift"}
 local appBundleIDs = {
+  ["Microsoft Edge"] = "com.microsoft.edgemac",
+  ["Ghostty"] = "com.mitchellh.ghostty",
   ["Visual Studio Code"] = "com.microsoft.VSCode",
+  ["Finder"] = "com.apple.finder",
+  ["Microsoft Teams"] = "com.microsoft.teams2",
+  ["Microsoft OneNote"] = "com.microsoft.onenote.mac",
+  ["Microsoft Outlook"] = "com.microsoft.Outlook",
+  ["DBeaver"] = "org.jkiss.dbeaver.core.product",
+  ["Microsoft 365 Copilot"] = "com.microsoft.m365copilot",
+  ["GitHub Copilot"] = "com.github.githubapp",
 }
 
 -- ----------------------------------------------------------------------------
@@ -75,6 +84,12 @@ local function runningApp(name)
   return hs.application.get(name) or hs.application.find(name)
 end
 
+local function launchOrFocusApp(name)
+  local bundleID = appBundleIDs[name]
+  if bundleID then return hs.application.launchOrFocusByBundleID(bundleID) end
+  return hs.application.launchOrFocus(name)
+end
+
 -- Standard-window filter (skips panels, dialogs, off-screen ghosts).
 -- Sorted by window id so the cycle order is STABLE across taps — this is the
 -- key to Windows-style "hold the key, keep tapping the number" cycling.
@@ -91,7 +106,7 @@ local function realWindows(app)
 end
 
 local function openStandardNewWindow(name, onlyIfNeeded)
-  hs.application.launchOrFocus(name)
+  launchOrFocusApp(name)
   local delay = name == "Finder" and 0.3 or 0.15
   hs.timer.doAfter(delay, function()
     local a = runningApp(name)
@@ -118,7 +133,7 @@ local function launchFocusCycle(name)
     if name == "Finder" then
       openStandardNewWindow(name, true)
     else
-      hs.application.launchOrFocus(name)
+      launchOrFocusApp(name)
     end
     return
   end
