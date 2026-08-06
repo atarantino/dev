@@ -135,7 +135,7 @@ local function launchFocusCycle(name)
       end
       wins[(idx % #wins) + 1]:focus()   -- wrap around to the start
     else
-      app:activate(true)                -- single window -> just make sure it's up
+      app:hide()                        -- singleton -> hide it; next press restores it
     end
     return
   end
