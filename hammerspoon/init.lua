@@ -18,6 +18,9 @@
 -- this combo.
 local HYPER = {"ctrl", "alt", "cmd"}
 local HYPER_SHIFT = {"ctrl", "alt", "cmd", "shift"}
+local appBundleIDs = {
+  ["Visual Studio Code"] = "com.microsoft.VSCode",
+}
 
 -- ----------------------------------------------------------------------------
 --  App map: slot number -> app name (as shown in /Applications)
@@ -67,6 +70,8 @@ local newWindowAppleScript = {
 
 -- Return the running app object, or nil.
 local function runningApp(name)
+  local bundleID = appBundleIDs[name]
+  if bundleID then return hs.application.get(bundleID) end
   return hs.application.get(name) or hs.application.find(name)
 end
 
@@ -117,7 +122,7 @@ local function launchFocusCycle(name)
     end
     return
   end
-
+  local frontApp = hs.application.frontmostApplication()
   local frontApp = hs.application.frontmostApplication()
 
   -- Already the frontmost app -> cycle to its NEXT window.
@@ -142,7 +147,7 @@ local function launchFocusCycle(name)
 
   -- Running but in the background -> bring it forward.
   app:activate(true)
-  local fw = app:focusedWindow() or realWindows(app)[1]
+  local fw = app:focusedWindow() or visibleWindows[1]
   if fw then fw:focus() end
 end
 
