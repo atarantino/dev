@@ -14,6 +14,17 @@ if vim.fn.has("win32") == 1 and (vim.env.CC == nil or vim.env.CC == "") then
   vim.env.CC = "gcc"
 end
 
+-- Use PowerShell 7 (pwsh) instead of cmd.exe for :terminal and Snacks.terminal()
+-- (the Ctrl+/ toggle).
+if vim.fn.has("win32") == 1 then
+  vim.o.shell = "pwsh"
+  vim.o.shellcmdflag = "-NoLogo -ExecutionPolicy RemoteSigned -Command"
+  vim.o.shellredir = "-RedirectStandardOutput %s -NoNewWindow -Wait"
+  vim.o.shellpipe = "2>&1 | Out-File -Encoding UTF8 %s; exit $LastExitCode"
+  vim.o.shellquote = ""
+  vim.o.shellxquote = ""
+end
+
 if vim.g.neovide then
   vim.g.neovide_refresh_rate = 120
   vim.g.neovide_cursor_animation_length = 0.04
