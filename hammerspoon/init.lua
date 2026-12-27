@@ -170,7 +170,6 @@ local function launchFocusCycle(name)
     return
   end
   local frontApp = hs.application.frontmostApplication()
-  local frontApp = hs.application.frontmostApplication()
 
   -- Already the frontmost app -> cycle to its NEXT window.
   -- Because realWindows() is id-sorted, "next" is deterministic, so holding
@@ -435,7 +434,7 @@ hs.alert.show("Windows Mirror loaded ✅")
 --  KARABINER SETUP (do this once, or the modifiers above won't work cleanly)
 -- ============================================================================
 --  Recommended Hyper = Ctrl+Alt+Cmd (leave Shift OUT so the shifted bindings
--- above remain distinct). Then update HYPER above to {"ctrl","alt","cmd"}.
+--  above remain distinct, matching HYPER above).
 --
 --  In Karabiner-Elements > Complex Modifications, add a rule:
 --    Caps Lock  ->  Left Ctrl + Left Alt + Left Cmd  (when held)
