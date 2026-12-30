@@ -1,37 +1,47 @@
-# Kinesis Advantage — kinT (kint2pp) QMK keymap
+# Kinesis Advantage2 — kinT (kint2pp) QMK keymap
 
 Keymap `tiny` for `kinesis/kint2pp` (stapelberg kinT controller, Teensy++ 2.0 / AT90USB1286, HalfKay bootloader).
+
+Two base layers, one for Windows and one for macOS, so the same hand movements do the same things on both.
 
 ## Files
 
 - `keymap.c` — source of truth. Drop into `qmk_firmware/keyboards/kinesis/keymaps/tiny/`.
-- `tiny.json` — importable at <https://config.qmk.fm> to view/edit the layers visually. Note: the configurator can't represent the LED indicator code in `keymap.c`, so treat the JSON as a viewer, not the source of truth.
+- `tiny.json` — importable at <https://config.qmk.fm> to view the layers visually. Treat it as a viewer: it can't represent the LED code or the saved Windows/Mac choice, so the Keypad key is shown as `DF(1)` / `DF(0)`, which would reset to Windows on every power-up.
+
+## Switching
+
+The **Keypad** key switches between Windows and macOS. The choice is saved in EEPROM, so the keyboard remembers it when unplugged.
 
 ## Layers
 
-- **Layer 0** — base QWERTY with tap-hold mods (Ctrl/Caps, RAlt/Quote, RCtl/Space, Meh/PgDn).
-- **Layer 1** — left-hand Excalidraw layer, toggled by the **Keypad** key (`TG(1)`). The **Num Lock LED lights while active**. Designed for drawing with the pen in the right hand:
-  - Number row `1–5`: native Excalidraw tools (select / rect / diamond / ellipse / arrow)
-  - `Q W E R T` → `6 7 8 9 0` (line / draw / text / image / eraser)
-  - `Tab` → `H` (hand tool), `B` → `Q` (lock tool)
-  - `A` undo, `S` redo, `D` delete, `F` duplicate, `G` group
-  - `Z X C V` → undo / cut / copy / paste
-  - `F1/F2` zoom out/in, `F3` zoom to fit
-  - Backspace thumb → `Space` (hold to pan)
-- **Layer 2** — left-hand Lucidspark/Lucidchart layer, toggled by the **Pause** key (`TG(2)`). The **Scroll Lock LED lights while active**. Same physical philosophy as layer 1:
-  - Number row `1–5` → `V S O F E` (select / shape / oval / frame / eraser)
-  - `Q W E R T` → `N P T R L` (sticky note / pen / text / rectangle / line)
-  - `Tab` → `H` (pan tool)
-  - `A` undo, `S` redo (Ctrl+Y), `D` delete, `F` duplicate, `G` group
-  - `Z X C V` → undo / cut / copy / paste, `B` → select all
-  - `F1/F2` zoom out/in, `F3` zoom to default (Ctrl+0)
-  - Backspace thumb → `Space` (hold to pan)
+The macOS layer only defines the keys that differ. Everything else falls through to the Windows layer.
 
-The two drawing layers can't stack: each layer disables the other layer's toggle key while active.
+| Key | Windows | macOS |
+|---|---|---|
+| Space (hold) | Ctrl | Cmd |
+| Caps Lock (tap / hold) | Caps Lock / Ctrl | Esc / Cmd |
+| Left thumb, outer | Alt | Option |
+| Left thumb, inner | Meh (one-shot) | Hyper |
+| Right thumb, inner | Ctrl | Ctrl |
+| Right thumb, outer (above Enter) | Win | Hyper |
+| Home / End | Home / End | Cmd+Left / Cmd+Right (line start / end) |
+| Print Screen | Print Screen | Cmd+Shift+4 (region screenshot) |
+
+On both layers, holding `'` is Right Alt and holding Page Down is Meh (Ctrl+Alt+Shift).
+
+Hyper here is Ctrl+Option+Cmd **without Shift**, so Hyper+Shift shortcuts stay available. For example, [`hammerspoon/init.lua`](../hammerspoon/init.lua) uses Hyper+number to open or focus an app and Hyper+Shift+number to open a new window, like Win+number and Win+Shift+number on Windows.
 
 ## LED indicators
 
-Caps LED = real host caps lock. Num = layer 1, Scroll = layer 2, Keypad = layer 3 (layer 3 not yet defined). Host lock-state updates for the three layer LEDs are blocked in `led_update_user`.
+| LED | Meaning |
+|---|---|
+| Caps Lock | Caps lock is on |
+| Num Lock | Windows layer |
+| Keypad | macOS layer |
+| Scroll Lock | Unused, always off |
+
+The LEDs are only set once the computer is talking to the keyboard. Driving them during early boot sent the controller back into the bootloader.
 
 ## Build (Docker, no local toolchain)
 
